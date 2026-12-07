@@ -5,10 +5,20 @@ import Projects from "./pages/Projects";
 import Register from "./pages/Register";
 import NewProject from "./pages/NewProject";
 import ProjectDetail from "./pages/ProjectDetail";
+import Notifications from './components/Notifications';
 
 // Si no hay sesión iniciada, redirige al login
 function ProtectedRoute({ children }) {
-  return getToken() ? children : <Navigate to="/login" replace />;
+  if (!getToken()) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <>
+      {children}
+      <Notifications />
+    </>
+  );
 }
 
 function App() {
@@ -40,6 +50,7 @@ function App() {
           </ProtectedRoute>
         }
       />
+      
       <Route path="*" element={<Navigate to="/projects" replace />} />
     </Routes>
   );
